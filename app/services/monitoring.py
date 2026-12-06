@@ -1,6 +1,7 @@
 """Read-only DNS/TLS monitoring and change fingerprints."""
 import hashlib
 import json
+from datetime import datetime, timezone
 from typing import Any
 
 from app.config import get_settings
@@ -18,9 +19,19 @@ def inspect_domain(hostname: str) -> dict[str, Any]:
 
 
 def check_all_monitors() -> list[dict[str, Any]]:
-    """Check each stored monitor once and report changed snapshots."""
+    """Check due subscriptions and report only changes or newly observed failures."""
     changes: list[dict[str, Any]] = []
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     for monitor in list_monitors():
+        last_checked = monitor.get("last_checked_at")
+        if last_checked:
+            try:
+                checked_at = datetime.fromisoformat(last_checked)
+                elapsed = (now - checked_at).total_seconds()
+                if elapsed < monitor["interval_seconds"]:
+                    continue
+            except ValueError:
+                pass
         try:
             result = inspect_domain(monitor["hostname"])
             old_fingerprint = monitor.get("last_fingerprint")
