@@ -1,9 +1,8 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
-from app.services import network
+import app.main as main
 
-client = TestClient(app)
+client = TestClient(main.app)
 
 
 def test_health():
@@ -19,7 +18,7 @@ def test_ready():
 
 
 def test_dns_endpoint(monkeypatch):
-    monkeypatch.setattr(network, "lookup_dns", lambda *args: {"A": ["203.0.113.10"], "AAAA": []})
+    monkeypatch.setattr(main, "lookup_dns", lambda *args: {"A": ["203.0.113.10"], "AAAA": []})
     response = client.get("/api/v1/network/dns/example.com")
     assert response.status_code == 200
     assert response.json()["records"]["A"] == ["203.0.113.10"]
@@ -31,7 +30,7 @@ def test_dns_rejects_invalid_target():
 
 
 def test_tls_endpoint(monkeypatch):
-    monkeypatch.setattr(network, "inspect_tls", lambda *args: {
+    monkeypatch.setattr(main, "inspect_tls", lambda *args: {
         "hostname": "example.com", "subject": "example.com", "issuer": "Test CA",
         "not_before": None, "not_after": None, "serial_number": "123",
     })
