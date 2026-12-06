@@ -2,18 +2,20 @@
 
 **AI-assisted Telegram security, network intelligence, and infrastructure monitoring.**
 
-Guardian is a modular Python service designed to expose safe, read-only network diagnostics through an API and (optionally) a Telegram bot.
+Guardian is a modular Python service that exposes safe, read-only network diagnostics through a FastAPI API and an optional Telegram bot.
 
-## Current foundation
+## Current features
 
-- FastAPI application with health and readiness endpoints
-- Environment-based configuration with safe defaults
-- Read-only DNS lookup and TLS certificate inspection
-- Hostname validation, bounded timeouts, and structured error handling
+- FastAPI health and readiness endpoints
+- Read-only DNS A/AAAA lookup and TLS certificate inspection
+- Hostname validation, bounded network timeouts, and structured errors
+- Telegram commands: `/start`, `/help`, `/dns example.com`, and `/tls example.com`
+- Telegram numeric user-ID allow-list (deny-by-default)
+- Async Telegram handlers run blocking network checks in worker threads
 - Pytest suite and GitHub Actions CI
-- Docker-ready deployment
+- Docker-ready API deployment
 
-> Early-stage foundation, not a production security scanner. Use network checks only for domains you own or are authorized to assess.
+> Guardian is an early-stage diagnostic assistant, not a penetration-testing tool. Run checks only against domains you own or are authorized to assess.
 
 ## Quick start
 
@@ -30,6 +32,19 @@ uvicorn app.main:app --reload
 
 Open `http://127.0.0.1:8000/docs`.
 
+## Telegram bot setup
+
+1. Create a bot with Telegram's official BotFather and copy its token.
+2. Set `TELEGRAM_BOT_TOKEN` in your local `.env` file.
+3. Set `TELEGRAM_ALLOWED_USER_IDS` to your numeric Telegram user ID (multiple IDs are comma-separated).
+4. Start the bot in a separate process:
+
+```bash
+python -m app.bot
+```
+
+An empty allow-list denies all users. The bot does not accept arbitrary URLs or IP addresses; it accepts validated public hostnames only. Keep the token private and never commit `.env`.
+
 ## API
 
 - `GET /health` — liveness check
@@ -37,20 +52,18 @@ Open `http://127.0.0.1:8000/docs`.
 - `GET /api/v1/network/dns/{hostname}` — resolve A/AAAA records
 - `GET /api/v1/network/tls/{hostname}` — inspect the presented TLS certificate
 
-Endpoints accept hostnames, not arbitrary URLs, reject local/private IP literals, and use bounded network timeouts.
-
 ## Development
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
 ## Roadmap
 
-1. Harden API authentication, rate limiting, and audit logging.
-2. Add Telegram adapter with an explicit user allow-list.
-3. Add persistent storage and scheduled monitoring.
-4. Add alerting and optional AI-assisted summaries with strict tool boundaries.
+1. Add durable user preferences, audit events, and rate limiting.
+2. Add scheduled domain monitoring and alert delivery.
+3. Add optional AI-assisted summaries with strict tool boundaries.
+4. Add persistent storage and operational deployment profiles.
 
 ## Security
 

@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     network_timeout_seconds: float = Field(default=4.0, gt=0, le=10)
     max_dns_records: int = Field(default=20, ge=1, le=100)
+    telegram_bot_token: SecretStr | None = None
+    telegram_allowed_user_ids: str = ""
 
 
 @lru_cache
