@@ -1,6 +1,12 @@
+<div align="center">
+
 # SoroushTechCraft Guardian
 
 **AI-assisted Telegram security, network intelligence, and infrastructure monitoring.**
+
+[🇬🇧 English](README.md) · [🇮🇷 فارسی](README.fa.md) · [🇷🇺 Русский](README.ru.md)
+
+</div>
 
 Guardian is a modular Python service that exposes safe, read-only network diagnostics through FastAPI and an optional Telegram bot.
 
@@ -63,7 +69,7 @@ The bot checks due subscriptions in the background and sends a Telegram message 
 
 - `GET /health` — liveness check
 - `GET /ready` — readiness check
-- `GET /api/v1/network/dns/{hostname}` — resolve A/AAAA records
+- `GET /api/v1/network/dns/{hostname}` — resolve DNS A/AAAA records
 - `GET /api/v1/network/tls/{hostname}` — inspect the presented TLS certificate
 
 ## Development
@@ -82,3 +88,7 @@ python -m pytest -q
 ## Security
 
 Never commit real tokens, passwords, or private keys. Report vulnerabilities privately to the repository owner.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
