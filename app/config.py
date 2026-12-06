@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     max_dns_records: int = Field(default=20, ge=1, le=100)
     telegram_bot_token: SecretStr | None = None
     telegram_allowed_user_ids: str = ""
+    database_path: str = "data/guardian.sqlite3"
 
 
 @lru_cache
