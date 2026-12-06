@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     telegram_bot_token: SecretStr | None = None
     telegram_allowed_user_ids: str = ""
     database_path: str = "data/guardian.sqlite3"
+    api_key: SecretStr | None = None
+    rate_limit_per_minute: int = Field(default=60, ge=1, le=600)
 
 
 @lru_cache
