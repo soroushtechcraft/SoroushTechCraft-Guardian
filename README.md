@@ -8,7 +8,7 @@
 
 </div>
 
-Guardian is a modular Python service that exposes safe, read-only network diagnostics through FastAPI and an optional Telegram bot.
+Guardian provides read-only network checks through a Python service built with FastAPI. You can use its API directly or enable the Telegram bot for the same checks and monitoring alerts.
 
 ## Current features
 
